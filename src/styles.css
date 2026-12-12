@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  --bg: #120a2b;
+  --panel: #1e1442;
+  --accent: #ffd447;
+  --pink: #ff6ad5;
+  --text: #f3eeff;
+  --muted: #a99fcc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.app { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+header { text-align: center; position: relative; }
+h1 { margin: 0; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; font-size: 2rem; }
+.tagline { color: var(--muted); margin: 0.25rem 0 1rem; }
+.audio-toggle { font-size: 0.85rem; color: var(--muted); display: inline-flex; gap: 0.4rem; align-items: center; }
+.card { background: var(--panel); border-radius: 1rem; padding: 1.25rem; margin-top: 1rem; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+.consent ul { padding-left: 1.2rem; line-height: 1.5; }
+.btn { font: inherit; padding: 0.65rem 1.2rem; border-radius: 0.6rem; border: 1px solid var(--muted); background: transparent; color: var(--text); cursor: pointer; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #231600; font-weight: 700; }
+.btn.big { width: 100%; font-size: 1.2rem; margin-top: 0.75rem; padding: 0.9rem; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn:focus-visible, input:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.camera { position: relative; border-radius: 0.8rem; overflow: hidden; background: #000; aspect-ratio: 4 / 3; }
+.camera video, .camera .overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.scanline { position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #50ffdc, transparent); top: 0; animation: sweep 2.4s linear infinite; opacity: 0.6; }
+.camera.scanning .scanline { animation-duration: 0.7s; opacity: 1; box-shadow: 0 0 18px #50ffdc; }
+@keyframes sweep { from { top: 0; } to { top: 100%; } }
+.status { margin: 0.75rem 0 0; color: var(--muted); }
+.status.face-one { color: #6dffb0; }
+.status.face-multiple { color: #ff8a8a; }
+.error { color: #ff8a8a; margin: 0.6rem 0 0; }
+.disclaimer { font-size: 0.8rem; color: var(--muted); text-align: center; margin: 0.9rem 0 0; }
+.result { text-align: center; }
+.photo { width: 100%; max-width: 320px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 5px solid var(--accent); }
+.scores { display: flex; justify-content: space-around; margin: 1rem 0 0.5rem; }
+.score { display: flex; flex-direction: column; }
+.score .name { color: var(--muted); }
+.score .pct { font-size: 2.6rem; font-weight: 800; }
+.classification { color: var(--accent); font-size: 1.8rem; margin: 0.5rem 0; }
+.egg-banner { color: var(--pink); font-weight: 800; font-size: 1.2rem; margin: 0 0 0.5rem; }
+.actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 0.5rem; }
+.celebration { position: fixed; inset: 0; z-index: 10; background: rgba(10, 4, 30, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
+.celebration-text { color: var(--accent); font-size: clamp(2rem, 8vw, 4rem); text-align: center; margin: 0 1rem; text-shadow: 0 0 24px var(--pink); }
+.celebration-hint { color: var(--muted); }
+.particle { position: absolute; top: 0; font-size: 2rem; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .scanline { animation: none; }
+}
+.split-bg { position: fixed; inset: 0; z-index: 0; display: flex; background: var(--bg); }
+.split-bg .half { position: relative; flex: 1; background-size: cover; background-position: center top; background-repeat: no-repeat; }
+.split-bg .tag { position: absolute; bottom: 1.2rem; font-size: clamp(1.5rem, 5vw, 3rem); font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+.split-bg .left .tag { left: 1.2rem; }
+.split-bg .right .tag { right: 1.2rem; }
+.split-bg .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,10,43,.35), rgba(18,10,43,.65) 50%, rgba(18,10,43,.35)); }

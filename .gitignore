@@ -1,0 +1,75 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+downloads/
+*.egg-info/
+.eggs/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---- Environment / secrets ----
+.env
+.env.*
+*.local
+
+# ---- Test / coverage / type-check caches ----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Large binaries / model weights / datasets (never commit) ----
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.pb
+*.h5
+*.caffemodel
+*.weights
+*.bin
+models/
+data/
+
+# ---- Media artifacts (generated output) ----
+outputs/
+*.avi
+*.mp4
+*.mov
+*.wav
+
+# ---- IDE / editor ----
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Node / Vite ----
+node_modules/
+dist/
+*.tsbuildinfo
+
+# ---- Downloaded at install time by scripts/fetch-assets.mjs ----
+public/models/
+public/wasm/

@@ -1,0 +1,35 @@
+{
+  "name": "jeolee-face-scanner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "JeoLee Face Scanner - entertainment face resemblance web app",
+  "scripts": {
+    "postinstall": "node scripts/fetch-assets.mjs",
+    "setup:assets": "node scripts/fetch-assets.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.4.0",
+    "@vladmandic/face-api": "1.7.15",
+    "framer-motion": "15.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "jsdom": "31.2.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}
